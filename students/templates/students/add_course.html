@@ -1,0 +1,159 @@
+{% extends "students/admin_base.html" %}
+
+{% block title %}Add Course | Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Add New Course</h1>
+</div>
+
+<div class="content-wrapper">
+    <div class="form-card">
+        <form method="POST" class="form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_name">Course Name <span class="required">*</span></label>
+                <input type="text" id="id_name" name="name" class="form-control" required placeholder="Enter course name">
+            </div>
+
+            <div class="form-group">
+                <label for="id_description">Description</label>
+                <textarea id="id_description" name="description" class="form-control" placeholder="Enter course description"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i data-feather="save"></i> Add Course
+                </button>
+                <a href="{% url 'courses_list' %}" class="btn btn-secondary">
+                    <i data-feather="arrow-left"></i> Back to List
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Page Header */
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+    }
+
+    /* Form Card */
+    .form-card {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e8e8f2;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        overflow: hidden;
+    }
+
+    .form {
+        padding: 2rem;
+    }
+
+    /* Form Groups */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #1a1a2e;
+        font-size: 0.9rem;
+    }
+
+    .required {
+        color: #ff6b8b;
+    }
+
+    /* Form Controls */
+    .form-control {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 1px solid #e8e8f2;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s ease;
+        background: white;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #7c5cfc;
+        box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.1);
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    /* Form Actions */
+    .form-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e8e8f2;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+        background: #7c5cfc;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #6b48fc;
+        transform: translateY(-1px);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #6c757d;
+        border: 1px solid #e8e8f2;
+    }
+
+    .btn-secondary:hover {
+        background: #f8f9fa;
+        color: #1a1a2e;
+        text-decoration: none;
+    }
+</style>
+
+<script>
+    feather.replace();
+</script>
+{% endblock %}

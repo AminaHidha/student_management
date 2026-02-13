@@ -1,0 +1,124 @@
+{% extends "students/admin_base.html" %}
+
+{% block title %}{% if student_profile %}Edit Student{% else %}Add Student{% endif %} | Admin Dashboard{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    {% for msg in messages %}
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "{{ msg.tags|escapejs }}",
+            title: "{{ msg|escapejs }}",
+            showConfirmButton: false,
+            timer: 2500
+        });
+    {% endfor %}
+</script>
+{% endif %}
+
+<div class="page-header">
+    <h1 class="page-title">{% if student_profile %}Edit Student: {{ student_profile.user.username }}{% else %}Add New Student{% endif %}</h1>
+    <p class="page-subtitle">
+        {% if student_profile %}
+            You are editing the details of <strong>{{ student_profile.user.username }}</strong>.
+        {% else %}
+            Fill in the details to create a new student account.
+        {% endif %}
+    </p>
+</div>
+
+<div class="content-wrapper">
+    <div class="form-container">
+        <div class="form-card">
+            <form method="POST" class="form" autocomplete="off">
+                {% csrf_token %}
+
+                <div class="form-section">
+                    <h4 class="section-title">Student Information</h4>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="id_name" class="form-label">
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input type="text" name="name" id="id_name" class="form-control"
+                               value="{{ student_profile.name|default:'' }}" required placeholder="Enter student's full name">
+                    </div>
+
+                    <div class="form-grid">
+                        <!-- Roll Number -->
+                        <div class="form-group">
+                            <label for="id_roll" class="form-label">
+                                Roll Number <span class="required">*</span>
+                            </label>
+                            <input type="text" name="roll_number" id="id_roll" class="form-control"
+                                   value="{{ student_profile.roll_number|default:'' }}" required placeholder="e.g., CS2024001">
+                        </div>
+
+                        <!-- Year of Admission -->
+                        <div class="form-group">
+                            <label for="id_year" class="form-label">
+                                Year of Admission <span class="required">*</span>
+                            </label>
+                            <input type="number" name="year" id="id_year" class="form-control"
+                                   value="{{ student_profile.year_of_admission|default:'' }}" required
+                                   placeholder="e.g., 2024" min="2000" max="2035">
+                        </div>
+                    </div>
+
+                    <!-- Course Dropdown -->
+                    <div class="form-group">
+                        <label for="id_course" class="form-label">
+                            Course <span class="required">*</span>
+                        </label>
+                        <select name="course" id="id_course" class="form-control" required>
+                            <option value="" disabled {% if not student_profile %}selected{% endif %}>Select a course</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}"
+                                    {% if student_profile.course.id == course.id %}selected{% endif %}>
+                                    {{ course.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i data-feather="{% if student_profile %}save{% else %}user-plus{% endif %}"></i>
+                        {% if student_profile %}Save Changes{% else %}Add Student{% endif %}
+                    </button>
+                    <a href="{% url 'students_list' %}" class="btn btn-secondary">
+                        <i data-feather="arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.content-wrapper { max-width: 800px; margin: 0 auto; }
+.form-card { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 2rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+.required { color: red; }
+.form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.875rem; }
+.form-actions { display: flex; gap: 1rem; margin-top: 2rem; }
+.btn { padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; }
+.btn-primary { background: #6366f1; color: white; border: none; }
+.btn-secondary { background: #f8fafc; color: #374151; border: 1px solid #d1d5db; }
+@media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .btn { width: 100%; } }
+</style>
+
+<script>
+    feather.replace();
+</script>
+
+{% endblock %}

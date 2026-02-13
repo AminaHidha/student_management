@@ -1,0 +1,36 @@
+{% extends "students/admin_base.html" %}
+
+{% block title %}Admin Dashboard | Student Management{% endblock %}
+
+{% block dashboard_active %}active{% endblock %}
+
+{% block content %}
+<h1 class="dashboard-title">Admin Dashboard</h1>
+<p>Overview of institutional data</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_students }}</div>
+        <p>Total Students</p>
+        <div class="stat-icon"><i data-feather="users"></i></div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ total_courses }}</div>
+        <p>Active Courses</p>
+        <div class="stat-icon" style="background:var(--success);"><i data-feather="book-open"></i></div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ new_admissions }}</div>
+        <p>New Admissions</p>
+        <div class="stat-icon" style="background:var(--warning);"><i data-feather="calendar"></i></div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">{{ faculty_members }}</div>
+        <p>Faculty Members</p>
+        <div class="stat-icon" style="background:var(--gold);"><i data-feather="user-check"></i></div>
+    </div>
+</div>
+{% endblock %}
